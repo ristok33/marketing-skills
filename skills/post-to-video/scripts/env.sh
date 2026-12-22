@@ -55,18 +55,9 @@ export T
 
 VENV="$HOME/.cache/post-to-video/venv"
 if [ ! -x "$VENV/bin/python" ] || [ ! -x "$VENV/bin/pip" ]; then
-  rm -rf "$VENV"
   if ! python3 -m venv "$VENV"; then
-    _post_to_video_fail "python3 -m venv failed. Install python3-venv and re-run scripts/setup.sh."
+    _post_to_video_fail "Unable to create the virtual environment. Check python3-venv and pip."
     return 1
-  fi
-  if [ ! -x "$VENV/bin/pip" ]; then
-    if ! "$VENV/bin/python" -m ensurepip --upgrade; then
-      if ! curl -fsSL https://bootstrap.pypa.io/get-pip.py | "$VENV/bin/python"; then
-        _post_to_video_fail "The venv has no pip. Install python3-venv or ensure curl can reach bootstrap.pypa.io."
-        return 1
-      fi
-    fi
   fi
 fi
 if ! "$VENV/bin/python" -c "import numpy, fontTools" >/dev/null 2>&1; then

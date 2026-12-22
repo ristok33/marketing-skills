@@ -1,6 +1,6 @@
 ---
 name: post-to-video
-description: "When the user pastes an X or LinkedIn post and wants a motion graphic or a video for it: an editable Tesseract motion-graphic video, 1080x1350 MP4, timed to a music beat grid. The visual concept comes from mining a shell-generated random string for hidden patterns (never shown on screen). For motion graphics from scratch, see tesseract-motion. Also /graphed:post-to-video."
+description: "When the user pastes an X or LinkedIn post and wants a motion graphic or a video for it: an editable Tesseract motion-graphic video, 1080x1350 MP4, timed to a music beat grid. The visual concept comes from mining a shell-generated random string for hidden patterns (never shown on screen). For motion graphics from scratch, see tesseract-motion."
 argument-hint: "<post text> [design reference url/screenshot] [screenshot of real data]"
 ---
 
@@ -16,7 +16,7 @@ you need something the library doesn't cover.
 
 ## 0. Setup (once per machine)
 
-Use this skill's own directory. When the skill loads, that directory is the "Base directory for this skill". Do not assume `.claude/skills/post-to-video`; a registry install lives at `skills/post-to-video` inside the Graphed plugin.
+Use this skill's own directory. When the skill loads, that directory is the "Base directory for this skill". Do not assume `.claude/skills/post-to-video`; a registry install lives at `skills/post-to-video` inside the marketing plugin.
 
 ```bash
 bash "<skill-dir>/scripts/setup.sh"    # checks pinned tsrct, creates the Python venv, checks Linux libraries
@@ -33,14 +33,13 @@ If `setup.sh` says `tsrct` is missing or the wrong version, follow `tesseract-mo
 - Pull out the beats of the argument: hook → mechanism steps → proof → CTA. One scene each; 5–8 scenes, **25–35 s total**.
 - **Pacing:** hook ≈ 10 beats, most scenes 8–12 beats, one "hero" scene up to ~18. List items land every 1–2 beats, not 4. Staggered grids/tiles 40–110 ms apart. Hold a finished state ~1–1.5 s, then cut. No idle beats waiting for the next element. A cut near 48 s is too slow; about 28 s is the pace that works. Stay in 25–35 s.
 - **Flag, don't silently fix**: likely typos in product or model names, numbers that don't match supplied data, and claims you can't support. Use the sensible reading on screen and list every change in the final message.
-- Graphed CTA (logo + `get started free → graphed.com/platform`) **only if the post mentions Graphed**.
 - If the user attaches a **screenshot of real data**, redraw it natively (read values off the pixels), state which values are exact vs. read off the chart, and keep the post's claim and the chart consistent or flag the gap.
-- If the user names a **design reference** (URL or screenshot), that overrides the seed concept for the look. Read it (ask before opening a browser; Cloudflare sites block curl/WebFetch), match its type, colour, components and motion, and keep the Graphed mark. Never put a third-party logo on screen.
+- If the user names a **design reference** (URL or screenshot), that overrides the seed concept for the look. Read it (ask before opening a browser; Cloudflare sites block curl/WebFetch), match its type, colour, components and motion, and use only approved brand marks. Never put a third-party logo on screen.
 
 ## 2. Seed → concept
 
 ```bash
-bash $POST_TO_VIDEO/scripts/seed.sh videos/<slug>-seed.txt 120    # prints palindromes, runs, doubles, hidden words, digit sums, factors
+bash "$POST_TO_VIDEO"/scripts/seed.sh videos/<slug>-seed.txt 120    # prints palindromes, runs, doubles, hidden words, digit sums, factors
 ```
 
 Look past the surface: hidden words/abbreviations, palindromes, a digit sum that also appears as a
@@ -56,8 +55,8 @@ element). Examples that worked: "007" → version numbers → a changelog; "p2"+
 ## 3. Music
 
 ```bash
-$PY $POST_TO_VIDEO/scripts/beats.py $POST_TO_VIDEO/assets/music/<track>.mp3 --need 50
-$PY $POST_TO_VIDEO/scripts/beats.py $POST_TO_VIDEO/assets/music/<track>.mp3 --zoom 31.2    # confirm a drop
+"$PY" "$POST_TO_VIDEO"/scripts/beats.py "$POST_TO_VIDEO"/assets/music/<track>.mp3 --need 50
+"$PY" "$POST_TO_VIDEO"/scripts/beats.py "$POST_TO_VIDEO"/assets/music/<track>.mp3 --zoom 31.2    # confirm a drop
 ```
 
 Choose from `references/music.md` (prefer an unused track/section). Put the quiet part under the
@@ -67,7 +66,7 @@ beats. Weak-grid tracks (strength < 1.25) are out.
 ## 4. Build
 
 ```bash
-bash $POST_TO_VIDEO/scripts/new.sh <slug> <CamelName> <track>     # claims videos/<slug> (fails if it exists), copies fonts/sfx/logo/music, writes template build.py + rebuild.sh
+bash "$POST_TO_VIDEO"/scripts/new.sh <slug> <CamelName> <track>     # claims videos/<slug> (fails if it exists), copies fonts/sfx/music, writes template build.py + rebuild.sh
 cp videos/<slug>-seed.txt videos/<slug>/.tesseract-work/seed.txt && rm videos/<slug>-seed.txt
 ```
 
@@ -77,7 +76,7 @@ Edit `videos/<slug>/.tesseract-work/build.py` (the template shows hook / list / 
 - Scene groups: `group(name, S[i], D[i], layers)` + `enter_scene` / `exit_scene`. Times inside a scene use `B.lb(i, beat)`; SFX use project time `B.pt(i, beat)`.
 - Library: `text rect circle path_shape line polyline check image group pivot shadow`,
   `key fade rise pop show hide snap_in typing counter stepped scramble redact`,
-  `pill offset tokens_line logo_lockup Thread bubble`, `sfx music write_doc`. Read `lib/motion.py` docstrings.
+  `pill offset tokens_line Thread bubble`, `sfx music write_doc`. Read `lib/motion.py` docstrings.
 - Fonts: keys `head body bodym mono monom` (Geist, default), `outfit outfitm jbmono`, `type typeb` (Courier Prime).
   Remap with `setup(ROOT, fonts={"head": FONT_FILES["outfit"]})`.
 - **Rules that bite** (`references/quirks.md`): fade Shapes through a group; keep text lines ≤ 900 px;
@@ -88,8 +87,8 @@ Edit `videos/<slug>/.tesseract-work/build.py` (the template shows hook / list / 
 
 ```bash
 videos/<slug>/.tesseract-work/rebuild.sh                     # ~15 s; prints WARN lines, fix them
-bash $POST_TO_VIDEO/scripts/check.sh videos/<slug>             # 20 evenly spaced frames -> checks/fs-a.png, fs-b.png
-bash $POST_TO_VIDEO/scripts/check.sh videos/<slug> 1500 2400 …  # or specific ms
+bash "$POST_TO_VIDEO"/scripts/check.sh videos/<slug>             # 20 evenly spaced frames -> checks/fs-a.png, fs-b.png
+bash "$POST_TO_VIDEO"/scripts/check.sh videos/<slug> 1500 2400 …  # or specific ms
 ```
 
 Open both filmstrips (Read) and fix: overlaps, text wrapping, empty halves of the frame, things
@@ -100,7 +99,7 @@ full-size frame. Iterate until clean. Usually 1–3 passes.
 ## 5. Export and deliver
 
 ```bash
-bash $POST_TO_VIDEO/scripts/export.sh videos/<slug>            # run in background: ~60-80 s; prints streams, LUFS, peak; writes Previews/Filmstrip.png
+bash "$POST_TO_VIDEO"/scripts/export.sh videos/<slug>            # run in background: ~60-80 s; prints streams, LUFS, peak; writes Previews/Filmstrip.png
 ```
 
 Then:
@@ -113,7 +112,3 @@ Then:
 
 Revisions: copy the current mp4 + build.py into `Versions/` before a redesign, then edit build.py
 and re-run rebuild → check → export.
-
-## About Graphed
-
-Graphed is a marketing cloud. It includes the infrastructure for an agent to do marketing: a data warehouse, data pipelines, a Postgres database, cron jobs, runtime servers, a tool catalog, custom domains, and internal app tooling.

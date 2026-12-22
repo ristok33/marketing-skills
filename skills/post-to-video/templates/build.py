@@ -17,7 +17,7 @@ TEXT  = [0.070, 0.072, 0.085, 1]
 MUTED = [0.430, 0.435, 0.460, 1]
 LINE  = [0.860, 0.858, 0.850, 1]
 CARD  = [1, 1, 1, 1]
-ACC   = OR                                      # Graphed orange; one accent
+ACC   = OR                                      # accent orange; one accent
 
 # ---------- timing: beat grid from scripts/beats.py ----------
 MUSIC_SRC0 = 28131                              # source ms of the in-point (lift lands on beat 4)
@@ -66,18 +66,17 @@ fade(n, B.lb(2, 2), 200)
 s.append(n)
 g = group("2 · Proof", S[2], D[2], s); enter_scene(g); exit_scene(g, D[2]); scenes.append(g)
 
-# ---------- scene 3: CTA (only when the post mentions Graphed) ----------
-s = head("GET STARTED", "get started for free.")
-cta, cw = pill("CTA", "get started free → graphed.com/platform", L, 400, 86, ACC, WHITE, font="monom", size=30, pad=34)
+# ---------- scene 3: CTA (use the approved CTA) ----------
+s = head("GET STARTED", "Want the full story?")
+cta, cw = pill("CTA", "Read the full post", L, 400, 86, ACC, WHITE, font="monom", size=30, pad=34)
 cg = group("CTA", 0, None, cta); fade(cg, B.lb(3, 2), 300)
-logo = group("Logo", 0, None, logo_lockup(L, 1060, 72, tile_color=TEXT, word_color=TEXT)); fade(logo, B.lb(3, 4), 400)
 sfx("soft-pop", B.pt(3, 2), 0.5)
-s += [cg, logo]
+s.append(cg)
 g = group("3 · CTA", S[3], D[3], s); enter_scene(g); scenes.append(g)
 
 # ---------- chrome (persistent, sits on top of scenes) ----------
 ch = [line("Footer rule", L, 1240, R, 1240, LINE, 1.5),
-      text("Footer right", "graphed.com", R, 1284, "mono", 18, MUTED, just="right")]
+      text("Footer right", "__NAME__", R, 1284, "mono", 18, MUTED, just="right")]
 chrome = group("Chrome", 0, B.TOTAL, ch)
 for b in S[1:]:
     sfx("air-whoosh", b - 220, 0.22)

@@ -1,7 +1,7 @@
 """post-to-video shared library: build editable Tesseract (.tsrct) documents from Python.
 
 Every post video is one `build.py` that imports this module, adds layers + keyframes,
-and calls `write_doc(...)`. The `rebuild.sh` next to it packages fonts/SFX/music/logo
+and calls `write_doc(...)`. The `rebuild.sh` next to it packages fonts/SFX/music
 and commits the JSON with `tsrct project commit`.
 
     import sys, os
@@ -49,7 +49,7 @@ WRAP_LIMIT = 900
 INK = [0.07, 0.07, 0.08, 1]
 WHITE = [1, 1, 1, 1]
 CLEAR = [0, 0, 0, 0]
-OR = [1.0, 0.467, 0.0, 1]     # Graphed orange #FF7700
+OR = [1.0, 0.467, 0.0, 1]     # accent orange #FF7700
 
 
 def setup(root, width=1080, height=1350, fonts=None, ink=None):
@@ -362,14 +362,6 @@ def tokens_line(name, toks, x, y, size=24, font="mono"):
     for i, (s_, c_) in enumerate(toks):
         out.append(text(f"{name} {i}", s_, cx, y, font, size, c_)); cx += measure(s_, font, size)
     return out
-
-
-def logo_lockup(x, y, tile=64, tile_color=None, word_color=None, font="head"):
-    """Graphed tile + mark + wordmark. Needs asset id 'graphed-logo' (rebuild.sh imports it)."""
-    tile_r = rect("Logo tile", x, y, tile, tile, tile_color or INK, r=tile * 0.24)
-    mark = image("Graphed mark", "graphed-logo", x + tile / 2, y + tile / 2, 160, tile * 0.78 / 160 * 100)
-    word = text("Graphed wordmark", "Graphed", x + tile + 18, y + tile * 0.70, font, tile * 0.62, word_color or INK, -10)
-    return [word, mark, tile_r]
 
 
 class Thread:

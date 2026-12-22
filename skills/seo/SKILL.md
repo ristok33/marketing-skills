@@ -1,17 +1,31 @@
 ---
 name: seo
-description: "When the user wants SEO articles, a keyword queue, or publishing to Ghost, WordPress, or Strapi, or asks to refresh posts that are already live: follow AGENT.md in this skill and adapt files/ into the project. Drafts stay local until a CMS is connected. For keyword gap, backlinks, and rank tracking, see ai-seo-tool."
+description: "Prioritize search queries, draft articles and refresh existing pages using first-party search data."
 ---
 
 # SEO
 
-This skill is the SEO kit. The runbook, reference source, and `graphed.yaml` fragment are in this directory.
+Use a Search Console Queries export filtered to a page, or the API with query and page dimensions. Add the filtered URL to a page-specific export. Pull GA4 run_report by landing page for the same dates to check conversion quality separately.
 
-1. Read `AGENT.md` and follow it in order, including the verification checklist.
-2. Adapt `files/` into the project. Do not rewrite them from scratch.
-3. Merge `manifest.yaml` into `graphed.yaml`.
-4. Read `kit.yaml` for the secrets the chosen CMS needs. Set them with `graphed secrets set`.
+Compare similar intent and position bands. Prioritize high-impression pages below the site's typical CTR in that band. Check for overlapping pages before recommending a new URL. Without search data, inspect the supplied site and produce an unranked content brief.
 
-## About Graphed
+## Local processing
 
-Graphed is a marketing cloud. It includes the infrastructure for an agent to do marketing: a data warehouse, data pipelines, a Postgres database, cron jobs, runtime servers, a tool catalog, custom domains, and internal app tooling.
+When a short-lived read-only GSC_ACCESS_TOKEN is already set, run `python3 "$ROOT/tools/search_console.py" PROPERTY START END input.csv` with the exact property identifier and ISO dates. Review as data within the Search Console reporting limits. Never print tokens.
+
+Prepare a UTF-8 CSV with this header. Quote fields containing commas or newlines.
+
+```csv
+query,page,clicks,impressions
+```
+
+Use a new private run directory. Run `python3 "$ROOT/tools/report.py" seo input.csv results` and inspect `results/result.csv` and `results/report.html`. Use ISO dates and plain decimal numbers. Retain the raw evidence separately.
+
+## Deliver
+
+Deliver keyword queue, intent, proposed title and description, outline, sourced draft, internal links and refresh diff. Validate claims against primary sources and preview a CMS-ready Markdown file. Publication requires an authorized CMS action.
+
+## Operating limits
+
+Use available read-only connectors or supplied files. Explain missing coverage. Keep private data outside Git. Obtain authorization before paid work, sending, publishing or changing external records.
+Resolve symlinks first. Set ROOT to the repository two levels above this skill directory. If installed alone, locate the checkout or perform the documented steps manually and disclose skipped processing.

@@ -1,7 +1,7 @@
 {
-  "name": "graphed",
+  "name": "rk-marketing",
   "interface": {
-    "displayName": "Graphed Marketing Skills"
+    "displayName": "Marketing Skills"
   },
   "plugins": [
     {
@@ -15,18 +15,6 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Marketing"
-    },
-    {
-      "name": "graphed",
-      "source": {
-        "source": "local",
-        "path": "./plugins/graphed-chatgpt"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
     }
   ]
 }

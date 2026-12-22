@@ -1,0 +1,4 @@
+date,query,page,clicks,impressions,position
+2026-04-01,rent payments,https://example.org/rent,8,200,7
+2026-04-02,rent payments,https://example.org/rent,12,240,6
+2026-04-02,tenant guide,https://example.org/guide,25,500,4
