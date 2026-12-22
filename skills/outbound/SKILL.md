@@ -1,17 +1,29 @@
 ---
 name: outbound
-description: "When the user wants cold email in Instantly, campaign playbooks, or drafted replies, or asks to set up outbound: follow AGENT.md in this skill and adapt files/ into the project. Replies stay drafts until auto-send is turned on. For LinkedIn engagers, see post-engagers."
+description: "Draft prospect sequences and replies using CRM eligibility, Gmail context and suppression lists."
 ---
 
-# Cold email
+# Outbound
 
-This skill is the cold-email kit. The runbook, reference source, and `graphed.yaml` fragment are in this directory.
+Read the requested campaign in Attio or HubSpot. Check recent Gmail threads, existing customers, previous replies, bounces and opt-outs. Use one canonical contact key across sources. Mark eligible only with documented eligibility. Include each suppression as a separate status row.
 
-1. Read `AGENT.md` and follow it in order, including the verification checklist.
-2. Adapt `files/` into the project. Do not rewrite them from scratch.
-3. Merge `manifest.yaml` into `graphed.yaml`.
-4. Read `kit.yaml` for the secrets. Set them with `graphed secrets set`.
+Run the report before drafting. Any status other than eligible blocks that contact across duplicates. Recheck ambiguous aliases. Build a playbook with audience, trigger, substantiated value proposition, proof, CTA and stop conditions.
 
-## About Graphed
+## Local processing
 
-Graphed is a marketing cloud. It includes the infrastructure for an agent to do marketing: a data warehouse, data pipelines, a Postgres database, cron jobs, runtime servers, a tool catalog, custom domains, and internal app tooling.
+Prepare a UTF-8 CSV with this header. Quote fields containing commas or newlines.
+
+```csv
+contact,status,source
+```
+
+Use a new private run directory. Run `python3 "$ROOT/tools/report.py" outbound input.csv results` and inspect `results/result.csv` and `results/report.html`. Use ISO dates and plain decimal numbers. Retain the raw evidence separately.
+
+## Deliver
+
+Return local drafts and an exception queue. For inbound replies classify intent and suggest a response. Recheck suppression immediately before an explicitly authorized send. Do not auto-enroll leads.
+
+## Operating limits
+
+Use available read-only connectors or supplied files. Explain missing coverage. Keep private data outside Git. Obtain authorization before paid work, sending, publishing or changing external records.
+Resolve symlinks first. Set ROOT to the repository two levels above this skill directory. If installed alone, locate the checkout or perform the documented steps manually and disclose skipped processing.

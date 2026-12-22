@@ -9,7 +9,7 @@ Music in-points in this table are from an older library. Use `references/music.m
 |---|---|---|---|---|---|
 | kill-your-clay | Kill your Clay subscription | (pre-skill, ref video) → invoices → terminal waterfall → receipt | white, Outfit/Inter/JetBrains, orange | id700 @ 41.0 s | terminal typing, cost counter, receipt + PAID stamp |
 | seedance-tesseract | Seedance + Mirage Tesseract ads | "M9T3KQ2V" as a render job ID → printed job ticket | label stock, barcode, timecode, scramble-decode headlines, scanner sweep | id700 @ 40.15 s | `scramble()`, 120-tile grid fill + counter, manifest checklist |
-| graphed-no-looker | Never touch Looker Studio | "B6G2E9J5" as grid coordinates → graph paper | lettered/numbered grid, crosshair selects a cell per cut, snap-in motion, plot through the coordinates | minimal-techno-01 @ 42.988 s | `snap_in()`, crosshair, line chart through points, mock report builder + click counter |
+| grid-no-looker | Never touch Looker Studio | "B6G2E9J5" as grid coordinates → graph paper | lettered/numbered grid, crosshair selects a cell per cut, snap-in motion, plot through the coordinates | minimal-techno-01 @ 42.988 s | `snap_in()`, crosshair, line chart through points, mock report builder + click counter |
 | ad-spy-dossier | Competitor ad spy tool | "Z7QM2R5H" as a case number → classified dossier | manila folder, Courier Prime, redaction bars lift, pinned evidence + string, stamps | dub-techno-groove @ 29.430 s | `redact()`, stamps, evidence string, SQL typing, polaroids |
 | tam-radar | Stop paying Monaco $100k (TAM) | "N7KQ4R" as a tail number → air traffic control | chart paper, one radar scope sweeping across 7 steps, reframes FULL/LEFT/BIG, pings, flight strips | minimal-emotion @ 28.222 s | rotating sweep, contacts appear as sweep passes, persistent group reframed per scene |
 | seo-clone | Clone ahrefs with Claude Code | random seed (first true one): "p2"+"hde" = hide on page 2, digit sum is a substring = join, 96=8×12 | one long page scrolling inside your own app, address bar, rank ruler with a "YOU" marker climbing #14→#1 | deep-techno-ambience @ 19.444 s (steady) | section scroll (snap), fixed chrome masks, joined-row table |
@@ -24,7 +24,6 @@ Music in-points in this table are from an older library. Use `references/music.m
 
 ## Rules from earlier cuts
 - Use a shell-generated random string; mine it for subpatterns; never show it on screen.
-- When the user names a design reference, match that look; keep the Graphed mark, and do not put a third-party logo on screen.
-- Graphed CTA only when the post mentions Graphed.
+- When the user names a design reference, match that look; use only approved brand marks, and do not put a third-party logo on screen.
 - Light theme by default; dark only when the brief asks for it.
 - **Pacing**: a 48 s cut feels slow. The recut that worked was about 28 s (items every 1–2 beats, tiles 40–110 ms apart). Aim for 25–35 s.

@@ -1,17 +1,29 @@
 ---
 name: google-ads
-description: "When the user wants a daily Google Ads review, budget moves, winning keywords, or search terms to stop paying for, or asks to set up Google Ads: follow AGENT.md in this skill and adapt files/ into the project. Nothing in the Ads account changes until writes are turned on. For static Meta ads, see static-ads."
+description: "Review Google Ads search terms, spend, CPA and proposed budget changes."
 ---
 
 # Google Ads
 
-This skill is the Google Ads kit. The runbook, reference source, and `graphed.yaml` fragment are in this directory.
+Use the Google Ads search terms export for one currency, conversion definition and attribution window. Map cost to spend in currency units, remove total rows and keep campaign IDs distinct. Compare GA4 conversions separately to diagnose tracking gaps.
 
-1. Read `AGENT.md` and follow it in order, including the verification checklist.
-2. Adapt `files/` into the project. Do not rewrite them from scratch.
-3. Merge `manifest.yaml` into `graphed.yaml`.
-4. Read `kit.yaml` for the secrets. Set them with `graphed secrets set`.
+Sort zero-conversion terms by spend. Check conversion lag, intent, match type and sample size before suggesting negatives. Compare CPA to the user's target. Separate tests from proven campaigns and show the funding source for each proposed increase.
 
-## About Graphed
+## Local processing
 
-Graphed is a marketing cloud. It includes the infrastructure for an agent to do marketing: a data warehouse, data pipelines, a Postgres database, cron jobs, runtime servers, a tool catalog, custom domains, and internal app tooling.
+Prepare a UTF-8 CSV with this header. Quote fields containing commas or newlines.
+
+```csv
+campaign,term,spend,clicks,conversions
+```
+
+Use a new private run directory. Run `python3 "$ROOT/tools/report.py" google-ads input.csv results` and inspect `results/result.csv` and `results/report.html`. Use ISO dates and plain decimal numbers. Retain the raw evidence separately.
+
+## Deliver
+
+Return a review sheet with current and proposed settings, rationale, risk, rollback and review date. Never change bids or budgets during analysis. A blank CPA means no measured conversions.
+
+## Operating limits
+
+Use available read-only connectors or supplied files. Explain missing coverage. Keep private data outside Git. Obtain authorization before paid work, sending, publishing or changing external records.
+Resolve symlinks first. Set ROOT to the repository two levels above this skill directory. If installed alone, locate the checkout or perform the documented steps manually and disclose skipped processing.

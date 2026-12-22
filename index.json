@@ -1,254 +1,151 @@
 {
   "version": 1,
-  "scaffolds": [
-    {
-      "name": "base",
-      "version": "0.2.0",
-      "path": "scaffold",
-      "description": "Minimal marketing-software spine: Postgres + cron job + Next.js dashboard"
-    }
-  ],
+  "scaffolds": [],
   "plugins": [],
   "skills": [
     {
-      "name": "seo",
-      "version": "0.4.0",
-      "path": "skills/seo",
-      "summary": "SEO agent: keyword queue, AI article drafts, CMS publishing, published-article refresh, dashboard overview",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "google-ads",
-      "version": "0.2.0",
-      "path": "skills/google-ads",
-      "summary": "Google Ads agent: daily Testing → Winners loop, locked Mastra tools, KPI + sessions dashboard",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "outbound",
-      "version": "0.2.0",
-      "path": "skills/outbound",
-      "summary": "Cold outbound agent: Instantly campaigns, one playbook document each, draft or auto-send replies",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "analytics-dashboard",
-      "version": "0.6.3",
-      "path": "skills/analytics-dashboard",
-      "summary": "Build an analytics dashboard from the data in your warehouse",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "feedback",
-      "version": "0.2.2",
-      "path": "skills/feedback",
-      "summary": "Ask the user to open a Graphed ticket with graphed tickets open",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "post-to-video",
-      "version": "0.1.1",
-      "path": "skills/post-to-video",
-      "summary": "Turn an X or LinkedIn post into a beat-timed Tesseract motion-graphic video",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "tesseract-motion",
-      "version": "0.1.1",
-      "path": "skills/tesseract-motion",
-      "summary": "Create editable Tesseract motion graphics, typography, diagrams, and footage overlays",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "enrich-linkedin-engagers",
-      "version": "0.1.1",
-      "path": "skills/enrich-linkedin-engagers",
-      "summary": "Scrape LinkedIn engagers, find their emails, verify with MillionVerifier, and save a run artifact",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "post-engagers",
-      "version": "0.1.1",
-      "path": "skills/post-engagers",
-      "summary": "Deploy a hosted LinkedIn post-engagers app: post or tracked-profile engagers, full profiles, GetLeads → LeadMagic → Apollo emails verified with MillionVerifier, table + CSV",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "enrichment-tables",
-      "version": "0.1.1",
-      "path": "skills/enrichment-tables",
-      "summary": "Deploy a hosted Clay-style enrichment table: lead search, email/phone waterfalls verified with MillionVerifier, company data, AI web research, formulas, HTTP columns, CSV",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "static-ads",
-      "version": "0.1.3",
-      "path": "skills/static-ads",
-      "summary": "Pull a brand's Ad Library ads and site style, then generate five static Meta ads with GPT Image 2",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ugc-video",
-      "version": "0.2.1",
-      "path": "skills/ugc-video",
-      "summary": "Turn a script into a vertical UGC ad with a cloned voice, a Seedance talking head, and local word fixes",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ugc-studio",
-      "version": "0.1.1",
-      "path": "skills/ugc-studio",
-      "summary": "Deploy a hosted UGC video studio: campaigns of scripts x avatars, 65 built-in avatars, scripts from your website's Reddit pains, parallel Seedance renders with word fixes",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
       "name": "ad-spy",
-      "version": "0.2.0",
+      "version": "2.0.0",
       "path": "skills/ad-spy",
-      "summary": "Deploy a hosted ad spy app: daily Meta, Google and LinkedIn ad library pulls, creatives in project storage, Gemini transcripts and tags in Postgres, a screenshot and conversion grade of every landing page competitor ads point to, and a persona-matrix heat map of customer demand vs competitor ads",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-video-editor",
-      "version": "0.1.0",
-      "path": "skills/ai-video-editor",
-      "summary": "Deploy a hosted video review and editing app: upload cameras, mics and screen recordings, word-by-word transcripts, an agent-written edit document rendered on parallel Modal sandboxes (a one-hour podcast in about 4 minutes), frame comments, script cuts and an @agent task queue",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-seo-tool",
-      "version": "0.1.0",
-      "path": "skills/ai-seo-tool",
-      "summary": "Deploy a hosted SEO app with an MCP server: site and keyword research, SERP link barrier, backlinks, AI mentions, keyword lists, keyword and link gap, daily rank tracker, Search Console + GA4 from the warehouse, site audit with Lighthouse, AI visibility, and a local rank grid, on DataForSEO and Serper through Graphed Tools",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-marketing-agent",
-      "version": "0.1.0",
-      "path": "skills/ai-marketing-agent",
-      "summary": "Deploy an AI teammate into a Slack workspace with the handle @graphed: mention it or DM it and it runs Claude Code in a Modal sandbox through Graphed Tools with the full graphed CLI, shows each step in plain English, answers in the thread with files and native Slack cards (tables, charts, buttons via json-render and the Chat SDK), keeps a shared memory in project storage, and shows the credits each request used",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-search",
-      "version": "0.2.0",
-      "path": "skills/ai-search",
-      "summary": "Deploy a hosted AI search tracker with an MCP server: buyer prompts from 'best X for Y' searches with volume asked on ChatGPT, Google AI Overview, AI Mode, Gemini, Copilot (cloro through Graphed Tools), Perplexity and Claude; mentions, position, sentiment, cited pages and wrong claims per answer; GA4 + Search Console from the warehouse joined per page; opt-in schedules held to a daily credit limit",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "tam-map",
-      "version": "0.1.0",
-      "path": "skills/tam-map",
-      "summary": "Deploy a hosted TAM + buying-signals app with a read-only team API: website to ICP, TAM from Apollo firmographic search, Exa semantic search, customer lookalikes and imported domains; Apollo enrich; signals (funding, hiring, news, M&A, tech change, headcount and traffic growth, shared investor, custom yes/no with citations, champion job change, warm paths, inbound webhook); fit and heat scores with reasons, tiers, a USA map, and a daily Today list of accounts with why-now, a verified contact and a first email draft (drafts only)",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-story-shorts",
-      "version": "0.1.0",
-      "path": "skills/ai-story-shorts",
-      "summary": "Turn a true story or a crazy-facts topic into a 30-60 s vertical animated short in a hand-inked cartoon style: fact-checked script, original cast with model sheets, one GPT Image 2.5 still per shot, Seedance 2.5 clips, narrator voice, word-timed captions, whip cuts, music and a few sound effects, all through Graphed Tools",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-ad-studio",
-      "version": "0.1.0",
-      "path": "skills/ai-ad-studio",
-      "summary": "Deploy a layered static ad generator and editor: product images + a one-line brief, Claude plans the copy and layout, Nano Banana makes a text-free scene with the real product, then a clean background plate (Nano Banana edit) and BiRefNet split it into background, product cutout and live text layers (headline with highlights, benefits row, CTA); also splits a finished flat ad into the same layers. Canvas editor: move, scale, rotate, per-line text and colors, Rewrite with AI, remove background, 1:1 / 4:5 / 9:16, compare original, Export PNG",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
-    },
-    {
-      "name": "ai-crm",
-      "version": "0.1.0",
-      "path": "skills/ai-crm",
-      "summary": "Deploy a hosted AI CRM that works in the background: it reads Gmail, Google Calendar and meeting notes (Granola, Fireflies, Fathom) through Graphed connections, keeps companies, people and deals up to date with the quote that proves each value (a person's edit locks the field, every run can be undone), ranks the possible work by value and does it inside a monthly budget (lead answers, follow-up drafts, meeting prep, outside signals; drafts only, it never sends), and writes a morning brief with the 3 things to do today. Pipeline board, Ask in plain words, import from the CRM in use today (dry run first), MCP + REST API with tokens, lead webhook",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
+      "summary": "Track competitor creatives, hooks and landing pages across public ad libraries."
     },
     {
       "name": "ai-ad-manager",
-      "version": "0.1.0",
+      "version": "2.0.0",
       "path": "skills/ai-ad-manager",
-      "summary": "Deploy a hosted ad manager for Meta and Google Ads: spend and results from the warehouse next to the HubSpot pipeline each channel brought in, a creative library with an AI editor, launch approvals before anything goes live, a daily pause engine for losing Meta ads, Google Ads alerts and negative-keyword proposals, and a Google Ads Testers → Winners agent. Writes to the ad accounts are off until the user arms them with their own keys",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
+      "summary": "Reconcile Meta and Google campaign costs with sales pipeline and revenue."
+    },
+    {
+      "name": "ai-ad-studio",
+      "version": "2.0.0",
+      "path": "skills/ai-ad-studio",
+      "summary": "Build and revise editable layered ads using supplied artwork, product copy and SVG."
+    },
+    {
+      "name": "ai-crm",
+      "version": "2.0.0",
+      "path": "skills/ai-crm",
+      "summary": "Prepare evidence-backed contact and deal updates from CRM, meetings and email."
+    },
+    {
+      "name": "ai-marketing-agent",
+      "version": "2.0.0",
+      "path": "skills/ai-marketing-agent",
+      "summary": "Answer marketing questions from Slack, connected analytics, CRM and local reports in a Codex session."
+    },
+    {
+      "name": "ai-search",
+      "version": "2.0.0",
+      "path": "skills/ai-search",
+      "summary": "Measure brand mentions and citations in observed AI answers over repeated buyer prompts."
+    },
+    {
+      "name": "ai-seo-tool",
+      "version": "2.0.0",
+      "path": "skills/ai-seo-tool",
+      "summary": "Track site rankings, keyword gaps and changes by date with Search Console and observed competitor pages."
+    },
+    {
+      "name": "ai-story-shorts",
+      "version": "2.0.0",
+      "path": "skills/ai-story-shorts",
+      "summary": "Produce short narrated stories using sourced scripts, original footage and a local captioned edit."
+    },
+    {
+      "name": "ai-video-editor",
+      "version": "2.0.0",
+      "path": "skills/ai-video-editor",
+      "summary": "Cut interviews, podcasts and multicamera recordings locally with FFmpeg and an edit decision list."
+    },
+    {
+      "name": "analytics-dashboard",
+      "version": "2.0.0",
+      "path": "skills/analytics-dashboard",
+      "summary": "Build an offline filterable dashboard from GA4, PostHog, CRM or CSV measurements."
+    },
+    {
+      "name": "enrich-linkedin-engagers",
+      "version": "2.0.0",
+      "path": "skills/enrich-linkedin-engagers",
+      "summary": "Deduplicate a supplied LinkedIn engagement list and match profiles to existing contacts."
+    },
+    {
+      "name": "enrichment-tables",
+      "version": "2.0.0",
+      "path": "skills/enrichment-tables",
+      "summary": "Enrich company and contact tables from existing CRM records and public business sources."
+    },
+    {
+      "name": "feedback",
+      "version": "2.0.0",
+      "path": "skills/feedback",
+      "summary": "Capture a reproducible marketing skill problem and prepare a redacted GitHub issue."
+    },
+    {
+      "name": "google-ads",
+      "version": "2.0.0",
+      "path": "skills/google-ads",
+      "summary": "Review Google Ads search terms, spend, CPA and proposed budget changes."
+    },
+    {
+      "name": "outbound",
+      "version": "2.0.0",
+      "path": "skills/outbound",
+      "summary": "Draft prospect sequences and replies using CRM eligibility, Gmail context and suppression lists."
+    },
+    {
+      "name": "post-engagers",
+      "version": "2.0.0",
+      "path": "skills/post-engagers",
+      "summary": "Monitor repeated post engagement exports and identify new and returning profiles."
+    },
+    {
+      "name": "post-to-video",
+      "version": "2.0.0",
+      "path": "skills/post-to-video",
+      "summary": "When the user pastes an X or LinkedIn post and wants a motion graphic or a video for it: an editable Tesseract motion-graphic video, 1080x1350 MP4, timed to a music beat grid. The visual concept comes from mining a shell-generated random string for hidden patterns (never shown on screen). For motion graphics from scratch, see tesseract-motion."
+    },
+    {
+      "name": "seo",
+      "version": "2.0.0",
+      "path": "skills/seo",
+      "summary": "Prioritize search queries, draft articles and refresh existing pages using first-party search data."
+    },
+    {
+      "name": "static-ads",
+      "version": "2.0.0",
+      "path": "skills/static-ads",
+      "summary": "Create five original static ad concepts and render portrait assets from a product brief."
     },
     {
       "name": "tam-database",
-      "version": "0.1.0",
+      "version": "2.0.0",
       "path": "skills/tam-database",
-      "summary": "Deploy a shared account database for a sales team: import the TAM list, one account per domain with the source and date of every value, HubSpot lifecycle, owner and last contacted from the warehouse (customers and open deals hidden by default), plays and a ranked list of accounts to work now, briefs and opening lines from the company's approved claims, budget-capped enrichment through Graphed Tools after a dry run and an approval, and a read-only API with scoped keys for agents",
-      "thumbnails": {
-        "light": "thumbnails/light.webp",
-        "dark": "thumbnails/dark.webp"
-      }
+      "summary": "Maintain a local account database with domain normalization, provenance and field history."
+    },
+    {
+      "name": "tam-map",
+      "version": "2.0.0",
+      "path": "skills/tam-map",
+      "summary": "Prioritize a target account list using customer fit and dated buying signals."
+    },
+    {
+      "name": "tesseract-motion",
+      "version": "2.0.0",
+      "path": "skills/tesseract-motion",
+      "summary": "When the user wants an editable motion graphic made locally in Tesseract: full-frame animated scenes, typography, diagrams, lower thirds, and overlays on supplied footage. Use for focused motion-design work; use ai-video-editor for assembling or revising a complete footage edit."
+    },
+    {
+      "name": "ugc-studio",
+      "version": "2.0.0",
+      "path": "skills/ugc-studio",
+      "summary": "Plan batches of vertical creator videos and track scripts, presenters and takes."
+    },
+    {
+      "name": "ugc-video",
+      "version": "2.0.0",
+      "path": "skills/ugc-video",
+      "summary": "Make a vertical creator ad from recordings or an approved avatar and script."
     }
   ]
 }

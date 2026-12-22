@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.env*
+runs/
+.DS_Store
+*.sqlite*
+
+/.agents/skills/
+/.ruff_cache/
